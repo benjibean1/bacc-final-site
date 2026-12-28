@@ -146,12 +146,12 @@
                 <option value="4boxes">4 boxes &mdash; 100 shells ($30.00)</option>
               </select>
             </div>
-            <div class="form-group" id="gauge-group" style="display: none;">
-              <label>Ammo Gauge <span class="required">*</span></label>
+            <div class="form-group" id="gauge-group">
+              <label>Ammo Gauge <span class="required" id="gauge-required" style="display: none;">*</span></label>
               <select name="ammo_gauge" id="ammo-gauge">
                 <option value="">Select...</option>
-                <option value="12">12 Gauge</option>
-                <option value="20">20 Gauge</option>
+                <option value="12">12 gauge</option>
+                <option value="20">20 gauge</option>
               </select>
             </div>
             <div class="form-group">
@@ -263,16 +263,11 @@
     document.getElementById('disciplines').addEventListener('change', updateCost);
     document.getElementById('ammo').addEventListener('change', function () {
       updateCost();
-      const gaugeGroup = document.getElementById('gauge-group');
       const gauge = document.getElementById('ammo-gauge');
-      if (this.value && this.value !== 'none') {
-        gaugeGroup.style.display = '';
-        gauge.required = true;
-      } else {
-        gaugeGroup.style.display = 'none';
-        gauge.required = false;
-        gauge.value = '';
-      }
+      const showReq = this.value && this.value !== 'none';
+      gauge.required = showReq;
+      document.getElementById('gauge-required').style.display = showReq ? '' : 'none';
+      if (!showReq && gauge.value) gauge.value = '';
     });
 
     const form = document.getElementById('newyear-form');
