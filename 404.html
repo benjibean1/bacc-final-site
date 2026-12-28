@@ -10,7 +10,15 @@
     // This 404.html acts as a redirect handler for /pay/<token> URLs.
     // GitHub Pages serves 404.html for any unmatched path.
     var path = window.location.pathname;
-    if (path.indexOf('/funshoot/pay/') === 0) {
+    if (path.indexOf('/newyear/pay/') === 0) {
+        var nyParts = path.split('/');
+        var nyToken = nyParts[3];
+        if (nyToken && nyToken !== '' && nyToken !== 'index.html') {
+            window.location.href = '/newyear/pay/index.html?token=' + nyToken;
+        } else {
+            window.location.href = '/newyear/pay/index.html';
+        }
+    } else if (path.indexOf('/funshoot/pay/') === 0) {
         var fsParts = path.split('/');
         var fsToken = fsParts[3];
         if (fsToken && fsToken !== '' && fsToken !== 'index.html') {
